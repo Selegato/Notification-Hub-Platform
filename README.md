@@ -2,17 +2,18 @@
 
 ## Overview
 
-The **Notification Hub Platform** is a modular, multi-tenant push notification system designed to reliably deliver high-volume marketing and transactional notifications across multiple brands.  
-The platform was created to replace a legacy container-based solution that suffered from low delivery rates, lack of observability, limited scalability, and high operational costs.
+The **Notification Hub Platform** is a modular, multi-tenant push notification system designed to reliably deliver high-volume marketing and transactional notifications across multiple brands.
 
-The system was fully re-architected using a **serverless, event-driven architecture**, providing elastic scalability, end-to-end observability, delivery guarantees, and significant cost reduction.
+The platform replaced a legacy container-based solution that suffered from low delivery rates, limited scalability, lack of observability, and high operational costs.
+
+It was fully re-architected using a **serverless, event-driven architecture**, enabling elastic scalability, end-to-end observability, delivery guarantees, and a **cost reduction of over 90%**.
 
 ---
 
 ## Role & Duration
 
 - **Role:** Cloud Developer / Specialist  
-- **Duration:** 1 month (June)
+- **Duration:** 1 month (April)
 
 ---
 
@@ -46,7 +47,7 @@ The new platform was designed to:
 
 ## High-Level Architecture
 
-The platform follows a **serverless, event-driven microservices architecture**, where each processing stage is isolated into a dedicated service with a single responsibility.
+The platform follows a **serverless, event-driven architecture**, composed of loosely coupled, responsibility-focused services.
 
 Core architectural principles:
 - Asynchronous processing using **Amazon SQS** as the backbone
@@ -70,7 +71,7 @@ Core architectural principles:
 
 ## Ingress Models
 
-The system supports multiple input sources, all normalized into a common internal message format.
+The system supports multiple input sources, all normalized into a common internal event format, ensuring consistent downstream processing regardless of origin.
 
 ### Internal Ingress
 - Direct ingestion via **SQS**
@@ -108,6 +109,10 @@ Both ingress paths converge into the same downstream processing pipeline.
 6. **Failure Handling & Token Invalidation**  
    Invalid tokens detected via provider responses are flagged to prevent repeated failed delivery attempts.
 
+---
+
+## Architecture Overview
+![Push Notification Architecture](docs/architecture.png)
 ---
 
 ## Main Flows
@@ -153,15 +158,18 @@ This hybrid persistence model balances transactional integrity with high-perform
 
 ---
 
-## Cost Efficiency
+## Cost Efficiency and FinOps
 
-- **Legacy system:** ~**$1,100/month** (ECS-based)
-- **Current system:** ~**$75/month**
-- Primary cost drivers: Amazon SQS and AWS Lambda
+The refactored push notification platform operates with a predictable and low-cost profile, even under variable load.
 
-This represents a **cost reduction of over 90%**, while significantly improving delivery reliability and scalability.
+- Average monthly cost: **~USD 67**
+- Fully serverless (no idle resources)
+- Cost scales linearly with usage
 
-> *All cost figures represent approximate monthly averages and have been anonymized.*
+Below is the real AWS Cost Explorer report for the production environment:
+
+![AWS Cost Explorer – Legacy ECS-based system](docs/legacy.png)
+![AWS Cost Explorer – Serverless Notification Hub](docs/new.png)
 
 ---
 
